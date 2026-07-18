@@ -1,0 +1,59 @@
+namespace M0LTE.Pocsag
+{
+    public static class PocsagCodeword
+    {
+        public const uint FrameSync = 2094142936u;
+        public const uint Idle = 2055848343u;
+        public static uint Data(uint word) { }
+        public static uint Encode(uint data21) { }
+        public static bool TryCorrect(ref uint word, out int bitErrors) { }
+    }
+    public enum PocsagContent
+    {
+        Tone = 0,
+        Numeric = 1,
+        Alphanumeric = 2,
+    }
+    public sealed class PocsagDecoder
+    {
+        public PocsagDecoder(int sampleRate, System.Action<M0LTE.Pocsag.PocsagPage> pageReceived, int baud = 1200) { }
+        public string Mode { get; }
+        public void Flush() { }
+        public void Process(System.ReadOnlySpan<float> samples) { }
+    }
+    public sealed class PocsagEncoder
+    {
+        public const int PreambleBits = 576;
+        public PocsagEncoder(int sampleRate, int baud = 1200, M0LTE.Pocsag.PocsagPolarity polarity = 0) { }
+        public string Mode { get; }
+        public float[] Modulate(System.Collections.Generic.IReadOnlyList<M0LTE.Pocsag.PocsagMessage> messages, int preambleBits = 576) { }
+        public static uint[] BuildCodewords(System.Collections.Generic.IReadOnlyList<M0LTE.Pocsag.PocsagMessage> messages) { }
+    }
+    public sealed class PocsagMessage : System.IEquatable<M0LTE.Pocsag.PocsagMessage>
+    {
+        public uint Address { get; }
+        public M0LTE.Pocsag.PocsagContent Content { get; }
+        public int Function { get; }
+        public string Text { get; }
+        public static M0LTE.Pocsag.PocsagMessage Alphanumeric(uint address, string text, int function = 3) { }
+        public static M0LTE.Pocsag.PocsagMessage Numeric(uint address, string text, int function = 0) { }
+        public static M0LTE.Pocsag.PocsagMessage Tone(uint address, int function = 0) { }
+    }
+    public sealed class PocsagPage
+    {
+        public uint Address { get; }
+        public string AlphaText { get; }
+        public int BitErrorsCorrected { get; }
+        public System.Collections.Generic.IReadOnlyList<uint> ContentGroups { get; }
+        public int Function { get; }
+        public bool Inverted { get; }
+        public string NumericText { get; }
+        public string Text { get; }
+        public bool Truncated { get; }
+    }
+    public enum PocsagPolarity
+    {
+        Normal = 0,
+        Inverted = 1,
+    }
+}

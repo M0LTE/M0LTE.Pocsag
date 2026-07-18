@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/M0LTE.Pocsag/M0LTE.Pocsag.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/M0LTE.Pocsag.Tests/M0LTE.Pocsag.Tests.csproj" />
+  </Folder>
+</Solution>

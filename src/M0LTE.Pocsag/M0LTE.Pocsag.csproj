@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>M0LTE.Pocsag</PackageId>
+    <Title>M0LTE.Pocsag — POCSAG paging codec</Title>
+    <Description>A dependency-light POCSAG paging codec for .NET: CCIR Radiopaging Code No. 1 (ITU-R M.584-2) encode and decode, with BCH(31,21) error correction, numeric and alphanumeric pages, tone-only pages, and the DAPNET amateur-paging conventions (512 / 1200 / 2400 bd, function-bit and padding conventions). Encodes pages to baseband 2-FSK audio for an FM radio's data port and decodes audio back to pages with polarity auto-detection. Extracted from the pdn-soundmodem packet-radio modem; implemented spec-first and cross-validated against multimon-ng.</Description>
+    <PackageTags>pocsag;paging;dapnet;ccir;radiopaging;bch;amateur-radio;ham-radio</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="M0LTE.Dsp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="M0LTE.Pocsag.Tests" />
+  </ItemGroup>
+
+</Project>
